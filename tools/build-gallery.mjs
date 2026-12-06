@@ -21,7 +21,7 @@ const sections = cfg.posts.map((post, pi) => `
     <div class="grid">
       ${post.sites.map(s => `
       <a class="card" href="./${s.slug}/" style="animation-delay:${(delay++ * 0.06).toFixed(2)}s">
-        <div class="thumb"><img src="./_thumbs/${s.slug}.jpg" alt="${esc(s.name)} website preview" loading="lazy"></div>
+        <div class="thumb"><img src="./_thumbs/${s.slug}.jpg" alt="${esc(s.name)} website preview"></div>
         <div class="meta">
           <div><span class="label">${esc(s.label)}</span><h3>${esc(s.name)}</h3><p>${esc(s.tagline)}</p></div>
           <span class="go" aria-hidden="true">↗</span>
@@ -33,7 +33,7 @@ const sections = cfg.posts.map((post, pi) => `
 const html = `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Web Design Showcase · Sifat Ahmed</title>
+<title>Sifat Ahmed · Full-Stack Developer · Website Demos</title>
 <meta name="description" content="${total} live website demos (portfolio and business sites) designed and built by Sifat Ahmed.">
 <meta property="og:title" content="Web Design Showcase · Sifat Ahmed"><meta property="og:image" content="./_thumbs/${cfg.posts[0].sites[0].slug}.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,11 +90,11 @@ footer .cta{justify-content:center}
 </style></head>
 <body><div class="glow"></div>
 <div class="wrap">
-  <nav><a class="brand" href="./"><i></i>Sifat Ahmed</a><a class="btn ghost" href="https://www.instagram.com/${igUser}/" target="_blank" rel="noopener">${esc(cfg.handle)}</a></nav>
+  <nav><a class="brand" href="./"><i></i>Sifat Ahmed</a><span style="display:flex;gap:10px"><a class="btn ghost" href="https://sifat.email" target="_blank" rel="noopener">sifat.email</a><a class="btn ghost" href="https://www.instagram.com/${igUser}/" target="_blank" rel="noopener">${esc(cfg.handle)}</a></span></nav>
   <header>
-    <span class="kicker">Web design showcase · ${total} live demos</span>
+    <span class="kicker">Full-stack developer · ${total} live demos</span>
     <h1>Websites that<br>look the part.</h1>
-    <p>Portfolio and business websites I designed and built: fast, responsive and ready to launch. Open any demo, then message me if you want one made for you.</p>
+    <p>I'm Sifat, a full-stack developer from Bangladesh. These are portfolio and business websites I designed and built: fast, responsive and ready to launch. I also build apps and AI tools, like <a href="https://www.syncaura.site/" style="color:var(--a)">SyncAura</a> and <a href="https://about.sifat.cloud/en/" style="color:var(--a)">Sifat.cloud</a>.</p>
     <div class="cta"><a class="btn primary" href="https://ig.me/m/${igUser}" target="_blank" rel="noopener">Get a website ↗</a><a class="btn ghost" href="#work">See the work ↓</a></div>
   </header>
 </div>

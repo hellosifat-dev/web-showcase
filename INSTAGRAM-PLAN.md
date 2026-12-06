@@ -1,4 +1,4 @@
-# Instagram প্ল্যান: @sifat.ahmed_ কে ওয়েব ডিজাইনার প্রোফাইল বানানো
+# Instagram প্ল্যান: @sifat.ahmed_ কে Full-Stack Developer প্রোফাইল বানানো
 
 ## ১. এখন অবস্থা কী (December 2026)
 
@@ -13,31 +13,31 @@
 
 `syncaura.app` হলো আপনার app-এর brand page। ওটা আলাদাই থাকুক, ওখানে ওয়েব ডিজাইন পোস্ট দেবেন না।
 
-## ২. Profile setup (১ দিনের কাজ, সব Instagram app থেকে)
+## ২. Profile setup
 
-1. **Professional account চালু করুন:** Settings → Account type and tools → Switch to professional → **Creator**। Category দিন **Web Designer**। Insights, contact button আর category label পাবেন।
-2. **Name field** (এটা search-এ ধরে): `Sifat Ahmed | Web Designer`
-3. **Bio** (যেকোনো একটা):
-   ```
-   I design & build websites that win clients 💻
-   Portfolio · Business · Landing pages
-   10+ live demos ↓  DM "WEBSITE" to start
-   ```
-   ```
-   Websites for creators & small businesses ⚡
-   Fast · mobile-first · SEO-ready
-   📩 DM "WEBSITE" | hello@sifat.email
-   ```
-4. **Link:** `https://hellosifat-dev.github.io/web-showcase/` (সব demo এক পেজে)। দ্বিতীয় link: email বা WhatsApp।
+**✅ হয়ে গেছে (7 Dec 2026):**
+- **Name:** `Sifat Ahmed | Full-Stack Developer` (GitHub-এর সাথে মিল রেখে)
+- **Bio:**
+  ```
+  Full-stack developer 💻 Websites, apps & AI tools
+  Building @syncaura.app · Sifat.cloud
+  🇧🇩 Bangladesh · DM "WEBSITE" to start ↓
+  ```
+- **৮৯টা পুরনো photo post archive করা হয়েছে।** সব আপনার Archive-এ আছে (Profile → ☰ → Archive), চাইলে যেকোনোটা ফেরত আনা যায়।
+
+**⏳ আপনাকে phone-এ করতে হবে (web-এ এগুলো করা যায় না):**
+1. **Reels archive:** Profile → Reels tab → প্রতিটা reel খুলে ⋯ → **Archive**। প্রথম দুইটা coding reel (merge conflict, backend architecture) রেখে দিন, ওগুলো developer profile-এর সাথে মানায়। বাকি ~৬০টা (রাজনৈতিক, ইমোশনাল, ব্যক্তিগত) archive করুন।
+2. **Highlights:** Childhood, Family, Charlie ইত্যাদি সরিয়ে দিন (highlight ধরে রাখুন → Remove from profile; story-গুলো Archive-এ থেকে যাবে)।
+3. **Professional account:** Settings → Account type and tools → Switch to professional → **Creator** → category **Web Designer** (Instagram-এ "Developer" category নেই; "Show category on profile" বন্ধ রাখুন, যাতে আপনার name-এর "Full-Stack Developer"-টাই দেখা যায়)। ⚠️ এতে account **public** হয়ে যাবে, তাই আগে ধাপ ১ শেষ করুন।
+4. **Links** (শুধু app থেকে যোগ করা যায়): Edit profile → Links →
+   - `https://sifat.email` (Portfolio)
+   - `https://hellosifat-dev.github.io/web-showcase/` (Website demos)
+   - `https://github.com/hellosifat-dev` (GitHub)
 5. **Contact button:** Edit profile → Contact options → Email `hello@sifat.email`।
-6. **Profile photo:** আপনার মুখ পরিষ্কার দেখা যায় এমন ছবি, সাধারণ background। B&W চলবে, কিন্তু মুখ আলোয় থাকা চাই।
+6. **নতুন post:** `posts/01-portfolio-websites/` আর `posts/02-business-websites/`-এর slide-01…07 ক্রমানুসারে carousel হিসেবে post করুন, caption দিন `caption.txt` থেকে। দুইটাই pin করুন।
 
-## ৩. পুরনো content গোছানো (delete নয়, archive)
+## ৩. পুরনো content গোছানো
 
-- Personal পোস্টগুলো **Archive** করুন (post → ⋯ → Archive)। এতে সব আপনার কাছে থাকে, পরে চাইলে ফেরত আনা যায়, শুধু অন্যরা দেখে না।
-- একসাথে ১০০+ পোস্ট archive করবেন না। দিনে ২০–৩০টা করে করুন, যাতে Instagram action block না দেয়।
-- Personal highlights (Childhood, Family, Charlie…) archive করুন, নতুন বানান:
-  **Portfolio · Business · Process · Reviews · Services · About**
 - **Following কমান:** ১,৮৯২ থেকে ধীরে ধীরে, দিনে ৫০–১০০ জন unfollow করে ~৫০০-এর নিচে আনুন।
 
 ## ৪. Grid ও brand look

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember & Oak — Wood-fired kitchen & bar</title>
+<meta name="description" content="Ember & Oak is a wood-fired kitchen and bar. Everything on the menu meets the fire at least once.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char:#1B1714;
+  --soot:#241E19;
+  --soot-2:#2E2620;
+  --ember:#E8672A;
+  --glow:#F59A4A;
+  --cream:#F1E6D2;
+  --cream-2:#D9CBB3;
+  --ash:#9A8D7E;
+  --line:rgba(241,230,210,.14);
+  --display:"Gloock", Georgia, serif;
+  --sans:"Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pad:clamp(20px,4.4vw,64px);
+  --max:1360px;
+  --s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:136px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--char);color:var(--cream);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.5;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .8 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.01em;white-space:nowrap;position:relative;overflow:hidden;isolation:isolate;transition:color .3s, transform .3s, box-shadow .3s, border-color .3s}
+.btn-ember{background:var(--ember);color:#1B1108}
+.btn-ember::before{content:"";position:absolute;inset:0;background:var(--cream);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:-1;border-radius:inherit}
+.btn-ember:hover::before{transform:none}
+.btn-ember:hover{box-shadow:0 12px 30px -10px rgba(232,103,42,.7);transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(241,230,210,.4);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--cream);background:rgba(241,230,210,.08)}
+.btn svg{width:16px;height:16px;transition:transform .3s}
+.btn:hover svg{transform:translateX(4px)}
+
+/* ---------- nav ---------- */
+.nav{position:absolute;top:0;left:0;right:0;z-index:30}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:96px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:24px;letter-spacing:.005em}
+.logo svg{width:30px;height:30px}
+.nav ul{display:flex;gap:40px;list-style:none;font-size:15px}
+.nav ul a{opacity:.82;transition:opacity .2s;position:relative}
+.nav ul a::after{content:"";position:absolute;left:50%;bottom:-8px;width:5px;height:5px;border-radius:50%;background:var(--ember);transform:translateX(-50%) scale(0);transition:transform .3s}
+.nav ul a:hover{opacity:1}
+.nav ul a:hover::after{transform:translateX(-50%) scale(1)}
+.nav-right{display:flex;align-items:center;gap:22px;font-size:14px}
+.nav-right .open{display:flex;align-items:center;gap:8px;opacity:.85}
+.nav-right .open i{width:7px;height:7px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 0 rgba(245,154,74,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,154,74,.55)}70%{box-shadow:0 0 0 9px rgba(245,154,74,0)}100%{box-shadow:0 0 0 0 rgba(245,154,74,0)}}
+.nav .btn{height:46px;padding:0 22px}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:1px solid rgba(241,230,210,.35);background:rgba(27,23,20,.35);backdrop-filter:blur(8px);align-items:center;justify-content:center;cursor:pointer}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.5px;background:var(--cream);transition:transform .3s, background .3s}
+.burger span{position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.nav.open .burger span{background:transparent}
+.nav.open .burger span::before{transform:translateY(6px) rotate(45deg)}
+.nav.open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+.drawer{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero-bg picture{display:block;width:100%;height:100%}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:kenburns 1.6s cubic-bezier(.2,.7,.2,1) both;will-change:transform}
+@keyframes kenburns{from{transform:scale(1.14);filter:brightness(.4)}to{transform:scale(1.02);filter:brightness(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(27,23,20,.72) 0%,rgba(27,23,20,.35) 38%,transparent 60%),
+  linear-gradient(180deg,rgba(27,23,20,.78) 0%,rgba(27,23,20,.2) 22%,rgba(27,23,20,.15) 45%,rgba(27,23,20,.82) 78%,var(--char) 100%),
+  radial-gradient(ellipse 70% 50% at 70% 100%,rgba(232,103,42,.28),transparent 70%)}
+.sparks{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sparks i{position:absolute;bottom:-10px;left:var(--x);width:var(--s,3px);height:var(--s,3px);border-radius:50%;background:#FFB46A;box-shadow:0 0 6px 2px rgba(255,140,60,.8);opacity:0;animation:spark var(--d,7s) var(--dl,0s) linear infinite}
+@keyframes spark{0%{transform:translate(0,0);opacity:0}10%{opacity:1}70%{opacity:.8}100%{transform:translate(var(--dx,30px),-80vh);opacity:0}}
+.hero-content{padding-bottom:var(--s7);width:100%}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s7);align-items:end;margin-bottom:var(--s5)}
+.hero-lede p{font-size:clamp(17px,1.4vw,20px);max-width:40ch;color:var(--cream-2);line-height:1.5}
+.hero-lede .cta{display:flex;gap:12px;margin-top:var(--s5);flex-wrap:wrap}
+.tonight{width:340px;border-radius:20px;background:rgba(36,30,25,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);padding:14px;display:flex;gap:14px;align-items:center;transition:transform .4s, border-color .4s}
+.tonight:hover{transform:translateY(-4px);border-color:rgba(245,154,74,.5)}
+.tonight img{width:92px;height:92px;border-radius:12px;object-fit:cover;flex:none}
+.tonight small{display:block;color:var(--glow);font-size:13px;font-weight:600}
+.tonight b{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.15;margin:3px 0 4px}
+.tonight span{font-size:13.5px;color:var(--ash);line-height:1.4;display:block}
+.wordmark{font-family:var(--display);font-weight:400;font-size:clamp(76px,15vw,216px);line-height:.82;letter-spacing:-.035em;white-space:nowrap;display:flex;justify-content:space-between;align-items:baseline;column-gap:.12em}
+.wordmark span{display:inline-block;animation:up 1s cubic-bezier(.2,.75,.2,1) both}
+.wordmark span:nth-child(2){animation-delay:.08s;font-size:.62em;color:var(--glow);transform-origin:bottom}
+.wordmark span:nth-child(3){animation-delay:.16s}
+@keyframes up{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-lede{animation:fadeUp .8s .35s ease both}
+.tonight{animation:fadeUp .8s .5s ease both}
+.nav{animation:fadeUp .7s .1s ease both}
+.hero-meta{display:flex;justify-content:space-between;gap:var(--s5);border-top:1px solid var(--line);margin-top:var(--s5);padding-top:var(--s4);font-size:14px;color:var(--ash);animation:fadeUp .8s .6s ease both}
+.hero-meta b{color:var(--cream);font-weight:500}
+
+/* ---------- ticker ---------- */
+.ticker-clip{overflow:hidden;padding:12px 0;margin-top:-12px}
+.ticker{background:var(--ember);color:#1B1108;overflow:hidden;padding:16px 0;transform:rotate(-1.2deg) scale(1.02);margin:var(--s5) 0 0;position:relative;z-index:3}
+.ticker-track{display:flex;width:max-content;animation:tick 30s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track div{display:flex;align-items:center;gap:32px;padding-right:32px;font-family:var(--display);font-size:clamp(24px,2.4vw,34px);white-space:nowrap}
+.ticker-track svg{width:22px;height:22px;flex:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:var(--s10) 0;position:relative}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(44px,5.6vw,84px);line-height:.98;letter-spacing:-.025em}
+.kicker{font-size:15px;color:var(--glow);margin-bottom:var(--s4);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+p.body{color:var(--cream-2);font-size:17px;max-width:52ch}
+
+/* story */
+.story-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--s9);align-items:center}
+.stack{position:relative;height:680px}
+.stack figure{position:absolute;overflow:hidden;border-radius:24px}
+.stack figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.stack figure:hover img{transform:scale(1.06)}
+.stack .a{left:0;top:0;width:78%;height:82%}
+.stack .b{right:0;bottom:0;width:46%;height:46%;border:8px solid var(--char);border-radius:30px}
+.stamp{position:absolute;left:62%;top:6%;width:132px;height:132px;z-index:3;animation:spin 22s linear infinite}
+.stamp text{font-family:var(--sans);font-size:10.6px;letter-spacing:.18em;fill:var(--cream);font-weight:600}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stamp-core{position:absolute;left:calc(62% + 46px);top:calc(6% + 46px);width:40px;height:40px;z-index:3;border-radius:50%;background:var(--ember);display:grid;place-items:center}
+.stamp-core svg{width:20px;height:20px}
+.story-copy h2{margin-bottom:var(--s6)}
+.story-copy p.body + p.body{margin-top:var(--s4)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--s7);border-top:1px solid var(--line)}
+.facts div{padding:var(--s5) var(--s4) 0 0}
+.facts div + div{padding-left:var(--s5);border-left:1px solid var(--line)}
+.facts b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(40px,4vw,58px);line-height:1;color:var(--glow)}
+.facts span{font-size:14px;color:var(--ash);display:block;margin-top:6px}
+
+/* menu */
+.menu{background:var(--soot)}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:var(--s6);margin-bottom:var(--s8);flex-wrap:wrap}
+.menu-head p.body{max-width:42ch}
+.dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
+.dish{position:relative;border-radius:22px;overflow:hidden;background:var(--soot-2);display:block}
+.dish .ph{height:400px;overflow:hidden;position:relative}
+.dish .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1), filter .6s}
+.dish:hover .ph img{transform:scale(1.07);filter:saturate(1.15)}
+.dish .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(36,30,25,.85))}
+.dish .tag{position:absolute;top:16px;left:16px;z-index:2;background:rgba(27,23,20,.7);backdrop-filter:blur(8px);padding:6px 12px;border-radius:99px;font-size:13px}
+.dish .info{padding:var(--s5);display:flex;justify-content:space-between;gap:var(--s4);align-items:flex-start}
+.dish h3{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1}
+.dish p{font-size:14.5px;color:var(--ash);margin-top:6px}
+.dish .price{font-family:var(--display);font-size:24px;color:var(--glow)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s7);margin-top:var(--s9)}
+.board h4{font-family:var(--display);font-weight:400;font-size:30px;margin-bottom:var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.board h4 small{font-family:var(--sans);font-size:13px;color:var(--ash)}
+.item{padding:14px 0;border-bottom:1px dashed rgba(241,230,210,.12);transition:padding .3s}
+.item:hover{padding-left:8px}
+.item .l{display:flex;align-items:baseline;gap:10px}
+.item .l b{font-weight:600;font-size:16px}
+.item .l i{flex:1;border-bottom:1px dotted rgba(241,230,210,.3);transform:translateY(-4px)}
+.item .l em{font-style:normal;font-family:var(--display);font-size:19px;color:var(--cream)}
+.item p{font-size:14px;color:var(--ash);margin-top:2px}
+.menu-cta{display:flex;gap:12px;justify-content:center;margin-top:var(--s8);flex-wrap:wrap}
+
+/* bar */
+.bar-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s9);align-items:center}
+.bar-photos{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s4);height:620px}
+.bar-photos figure{border-radius:24px;overflow:hidden}
+.bar-photos figure:last-child{margin-top:var(--s9)}
+.bar-photos img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.bar-photos figure:hover img{transform:scale(1.06)}
+.drinks{margin-top:var(--s6);display:grid;gap:2px}
+.drink{display:grid;grid-template-columns:auto 1fr auto;gap:var(--s5);align-items:center;padding:18px 20px;border-radius:16px;transition:background .3s}
+.drink:hover{background:rgba(241,230,210,.05)}
+.drink .glass{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(232,103,42,.12)}
+.drink .glass svg{width:22px;height:22px}
+.drink b{font-family:var(--display);font-weight:400;font-size:24px;display:block;line-height:1.1}
+.drink span{font-size:14px;color:var(--ash)}
+.drink em{font-style:normal;font-family:var(--display);font-size:22px;color:var(--glow)}
+
+/* gallery */
+.gallery{padding-top:0}
+.g-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:260px;gap:var(--s4)}
+.g-grid figure{border-radius:20px;overflow:hidden;position:relative}
+.g-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1), filter .6s;filter:saturate(.92)}
+.g-grid figure:hover img{transform:scale(1.07);filter:saturate(1.1)}
+.g-grid figcaption{position:absolute;left:14px;bottom:12px;font-size:13px;background:rgba(27,23,20,.65);backdrop-filter:blur(6px);padding:5px 11px;border-radius:99px;opacity:0;transform:translateY(6px);transition:all .35s}
+.g-grid figure:hover figcaption{opacity:1;transform:none}
+.g1{grid-column:span 5;grid-row:span 2}.g2{grid-column:span 4}.g3{grid-column:span 3}.g4{grid-column:span 3}.g5{grid-column:span 4}
+
+/* press */
+.press{padding-top:0}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
+.quote{border:1px solid var(--line);border-radius:22px;padding:var(--s6);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s6);transition:border-color .3s, transform .4s}
+.quote:hover{border-color:rgba(245,154,74,.45);transform:translateY(-4px)}
+.stars{display:flex;gap:4px;color:var(--glow)}
+.stars svg{width:16px;height:16px}
+.quote blockquote{font-family:var(--display);font-size:24px;line-height:1.25}
+.quote cite{font-style:normal;font-size:14px;color:var(--ash)}
+.quote cite b{display:block;color:var(--cream);font-weight:600;font-size:15px}
+
+/* reserve */
+.reserve{padding:0 0 var(--s9)}
+.res-card{position:relative;border-radius:36px;overflow:hidden;isolation:isolate;padding:clamp(40px,7vw,96px) clamp(24px,6vw,88px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s8);align-items:center}
+.res-card > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.res-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(27,23,20,.94) 0%,rgba(27,23,20,.78) 50%,rgba(27,23,20,.55) 100%)}
+.res-card h2{font-size:clamp(46px,6vw,92px)}
+.res-card p.body{margin-top:var(--s5)}
+.res-note{display:flex;gap:var(--s6);margin-top:var(--s6);font-size:14.5px;color:var(--cream-2);flex-wrap:wrap}
+.res-note b{display:block;color:var(--cream)}
+.booker{background:rgba(27,23,20,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;padding:var(--s6)}
+.booker h3{font-family:var(--display);font-weight:400;font-size:28px;margin-bottom:var(--s5)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:span 2}
+.field label{font-size:13px;color:var(--ash)}
+.field select,.field input{height:52px;border-radius:14px;border:1px solid rgba(241,230,210,.18);background:rgba(241,230,210,.05);padding:0 14px;appearance:none;-webkit-appearance:none;transition:border-color .25s, background .25s}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23F1E6D2' stroke-width='1.5'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.field select:hover,.field input:hover{border-color:rgba(241,230,210,.4)}
+.field option{background:var(--soot);color:var(--cream)}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin:var(--s5) 0}
+.slots button{height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(241,230,210,.2);background:none;font-size:14px;cursor:pointer;transition:all .25s}
+.slots button:hover{border-color:var(--glow);color:var(--glow)}
+.slots button.on{background:var(--cream);color:var(--char);border-color:var(--cream)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.booker .btn{width:100%}
+.booker small{display:block;text-align:center;color:var(--ash);font-size:13px;margin-top:12px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:var(--s9) 0 var(--s6)}
+.f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:var(--s7)}
+.f-grid h5{font-family:var(--display);font-weight:400;font-size:22px;margin-bottom:var(--s4)}
+.f-grid p,.f-grid li{font-size:15px;color:var(--cream-2)}
+.f-grid ul{list-style:none;display:grid;gap:6px}
+.hours li{display:flex;justify-content:space-between;gap:var(--s4);border-bottom:1px dashed rgba(241,230,210,.1);padding-bottom:6px}
+.hours li span:last-child{color:var(--cream)}
+.f-grid a:hover{color:var(--glow)}
+.news{display:flex;margin-top:var(--s4);border:1px solid rgba(241,230,210,.2);border-radius:99px;padding:5px;transition:border-color .3s}
+.news:focus-within{border-color:var(--glow)}
+.news input{flex:1;min-width:0;background:none;border:0;padding:0 14px;outline:none}
+.news button{height:42px;padding:0 18px;border-radius:99px;border:0;background:var(--cream);color:var(--char);font-weight:600;cursor:pointer;transition:background .25s}
+.news button:hover{background:var(--glow)}
+.f-big{font-family:var(--display);font-size:clamp(64px,13.6vw,200px);line-height:.85;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1px rgba(241,230,210,.22);margin-top:var(--s9);white-space:nowrap;text-align:center;transition:color .6s}
+.f-big:hover{color:rgba(232,103,42,.18)}
+.f-bottom{display:flex;justify-content:space-between;gap:var(--s5);flex-wrap:wrap;font-size:13.5px;color:var(--ash);margin-top:var(--s6)}
+.f-bottom nav{display:flex;gap:var(--s5)}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(44px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .d1{transition-delay:.1s}.js .d2{transition-delay:.2s}
+.js .reveal-img{clip-path:inset(12% 0 0 0 round 24px);transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1)}
+.js .reveal-img.in{clip-path:inset(0 0 0 0 round 24px)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .nav ul{gap:26px}
+  .nav-right .open{display:none}
+  .story-grid,.bar-grid{gap:var(--s7)}
+  .dish .ph{height:320px}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:880px){
+  .nav ul,.nav-right .btn{display:none}
+  .burger{display:inline-flex}
+  .nav .wrap{height:80px}
+  .drawer{position:absolute;top:80px;left:12px;right:12px;background:rgba(36,30,25,.96);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:10px 22px 22px}
+  .nav.open .drawer{display:block}
+  .drawer a{display:block;font-family:var(--display);font-size:32px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .drawer .btn{margin-top:18px;width:100%;font-family:var(--sans);font-size:15px;border:0}
+  .hero-top{grid-template-columns:1fr}
+  .wordmark{flex-wrap:wrap;white-space:normal;justify-content:flex-start;column-gap:.18em}
+  .story-grid,.bar-grid{grid-template-columns:1fr}
+  .stack{height:540px}
+  .dishes,.quotes{grid-template-columns:1fr}
+  .board{grid-template-columns:1fr;gap:var(--s7)}
+  .g-grid{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+  .g1{grid-column:span 2;grid-row:span 1}.g2,.g3,.g4,.g5{grid-column:span 1}
+  .g5{grid-column:span 2}
+  .res-card{grid-template-columns:1fr}
+  section{padding:var(--s9) 0}
+}
+@media (max-width:560px){
+  .logo{font-size:21px}
+  .hero-content{padding-bottom:var(--s6);display:flex;flex-direction:column}
+  .wordmark{order:-1;margin-bottom:var(--s5)}
+  .tonight{display:none}
+  .hero::before{background:linear-gradient(180deg,rgba(27,23,20,.7) 0%,rgba(27,23,20,.1) 25%,rgba(27,23,20,.55) 50%,rgba(27,23,20,.92) 72%,var(--char) 100%)}
+  .wordmark{font-size:clamp(70px,24vw,104px);line-height:.86}
+  .wordmark span:nth-child(2){font-size:.7em}
+  .hero-lede p{font-size:16.5px}
+  .hero-lede .cta .btn{flex:1;padding:0 16px}
+  .tonight{width:100%}
+  .tonight img{width:72px;height:72px}
+  .hero-meta{flex-wrap:wrap;gap:6px 18px;font-size:13px}
+  .hero-meta span:last-child{display:none}
+  .stack{height:440px}
+  .stamp{width:100px;height:100px;left:58%}
+  .stamp-core{left:calc(58% + 32px);top:calc(6% + 32px);width:36px;height:36px}
+  .facts b{font-size:36px}
+  .facts div + div{padding-left:var(--s3)}
+  .facts span{font-size:13px}
+  .bar-photos{height:420px}
+  .drink{padding:14px 6px;gap:var(--s4)}
+  .fields{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .f-grid{grid-template-columns:1fr}
+  .res-card{border-radius:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .js .reveal-img{clip-path:none}
+  .sparks{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Ember and Oak, home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3c1.5 5 7 7.5 7 14a7 7 0 11-14 0c0-3.4 1.7-5.5 3.6-7.2.2 2.4 1.1 3.9 2.6 4.6C14.6 10.6 14.4 6.6 16 3z" fill="#E8672A"/><path d="M16 15c1.6 2 3.2 3.3 3.2 5.8a3.2 3.2 0 11-6.4 0c0-2 1.4-3.3 3.2-5.8z" fill="#F5C27A"/><path d="M6 29h20" stroke="#F1E6D2" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Ember &amp; Oak
+    </a>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#story">Our story</a></li>
+      <li><a href="#bar">The bar</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="open"><i></i>Open tonight from 5pm</span>
+      <a href="#reserve" class="btn btn-ember">Book a table</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#menu">Menu</a>
+    <a href="#story">Our story</a>
+    <a href="#bar">The bar</a>
+    <a href="#visit">Visit</a>
+    <a href="#reserve" class="btn btn-ember">Book a table</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="hero-bg" data-parallax><picture><source media="(max-width:560px)" srcset="https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?auto=format&fit=crop&w=1000&h=1800&q=80"><img src="https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=2000&q=80" alt="Sliced wood-fired steak resting on a board, lit by the fire"></picture></div>
+  <div class="sparks" aria-hidden="true">
+    <i style="--x:8%;--d:8s;--dl:-1s;--dx:40px"></i><i style="--x:14%;--d:10s;--dl:-6s;--s:2px;--dx:-20px"></i>
+    <i style="--x:22%;--d:7s;--dl:-3s;--dx:60px"></i><i style="--x:31%;--d:9s;--dl:-7s;--s:2px"></i>
+    <i style="--x:39%;--d:11s;--dl:-2s;--dx:-40px"></i><i style="--x:47%;--d:8s;--dl:-5s;--s:4px;--dx:20px"></i>
+    <i style="--x:55%;--d:9.5s;--dl:-8s;--s:2px;--dx:50px"></i><i style="--x:62%;--d:7.5s;--dl:-1.5s;--dx:-30px"></i>
+    <i style="--x:69%;--d:10s;--dl:-4s;--s:3px;--dx:70px"></i><i style="--x:75%;--d:8.5s;--dl:-6.5s;--s:2px"></i>
+    <i style="--x:81%;--d:7s;--dl:-2.5s;--s:4px;--dx:-50px"></i><i style="--x:87%;--d:9s;--dl:-5.5s;--dx:30px"></i>
+    <i style="--x:93%;--d:11s;--dl:-3.5s;--s:2px;--dx:-20px"></i><i style="--x:66%;--d:12s;--dl:-9s;--s:2px;--dx:90px"></i>
+    <i style="--x:72%;--d:6.5s;--dl:-0.5s;--dx:10px"></i><i style="--x:58%;--d:7s;--dl:-4.5s;--s:3px;--dx:-60px"></i>
+  </div>
+  <div class="wrap hero-content">
+    <div class="hero-top">
+      <div class="hero-lede">
+        <p>A wood-fired kitchen and bar in the old Weller ironworks. One hearth, three kinds of wood, and a menu where everything meets the fire at least once.</p>
+        <div class="cta">
+          <a href="#reserve" class="btn btn-ember">Book a table <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a href="#menu" class="btn btn-ghost">See the menu</a>
+        </div>
+      </div>
+      <a href="#menu" class="tonight">
+        <img src="https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?auto=format&fit=crop&w=300&q=80" alt="Tomahawk steak in a cast-iron pan">
+        <div><small>On the hearth tonight</small><b>45-day dry-aged tomahawk</b><span>Bone marrow butter, ember-roasted shallots</span></div>
+      </a>
+    </div>
+    <h1 class="wordmark" aria-label="Ember and Oak"><span>Ember</span><span>&amp;</span><span>Oak</span></h1>
+    <div class="hero-meta">
+      <span><b>418 Foundry Lane</b>, Portland</span>
+      <span>Dinner Tue to Sun, 5pm to late</span>
+      <span>Walk-ins welcome at the bar</span>
+    </div>
+  </div>
+</section>
+
+<div class="ticker-clip"><div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div>Cooked over open fire <svg viewBox="0 0 24 24"><path d="M12 2c1 3.8 5 5.6 5 10.4a5 5 0 11-10 0c0-2.5 1.2-4 2.6-5.3.2 1.8.8 2.9 1.9 3.4C11 7.8 10.8 4.8 12 2z" fill="currentColor"/></svg> Oak, cherry and apple wood <svg viewBox="0 0 24 24"><path d="M12 2c1 3.8 5 5.6 5 10.4a5 5 0 11-10 0c0-2.5 1.2-4 2.6-5.3.2 1.8.8 2.9 1.9 3.4C11 7.8 10.8 4.8 12 2z" fill="currentColor"/></svg> Dry-aged in house <svg viewBox="0 0 24 24"><path d="M12 2c1 3.8 5 5.6 5 10.4a5 5 0 11-10 0c0-2.5 1.2-4 2.6-5.3.2 1.8.8 2.9 1.9 3.4C11 7.8 10.8 4.8 12 2z" fill="currentColor"/></svg> Natural wines by the glass <svg viewBox="0 0 24 24"><path d="M12 2c1 3.8 5 5.6 5 10.4a5 5 0 11-10 0c0-2.5 1.2-4 2.6-5.3.2 1.8.8 2.9 1.9 3.4C11 7.8 10.8 4.8 12 2z" fill="currentColor"/></svg> Sourdough baked in the embers <svg viewBox="0 0 24 24"><path d="M12 2c1 3.8 5 5.6 5 10.4a5 5 0 11-10 0c0-2.5 1.2-4 2.6-5.3.2 1.8.8 2.9 1.9 3.4C11 7.8 10.8 4.8 12 2z" fill="currentColor"/></svg></div>
+    <div>Cooked over open fire <svg viewBox="0 0 24 24"><path d="M12 2c1 3.8 5 5.6 5 10.4a5 5 0 11-10 0c0-2.5 1.2-4 2.6-5.3.2 1.8.8 2.9 1.9 3.4C11 7.8 10.8 4.8 12 2z" fill="currentColor"/></svg> Oak, cherry and apple wood <svg viewBox="0 0 24 24"><path d="M12 2c1 3.8 5 5.6 5 10.4a5 5 0 11-10 0c0-2.5 1.2-4 2.6-5.3.2 1.8.8 2.9 1.9 3.4C11 7.8 10.8 4.8 12 2z" fill="currentColor"/></svg> Dry-aged in house <svg viewBox="0 0 24 24"><path d="M12 2c1 3.8 5 5.6 5 10.4a5 5 0 11-10 0c0-2.5 1.2-4 2.6-5.3.2 1.8.8 2.9 1.9 3.4C11 7.8 10.8 4.8 12 2z" fill="currentColor"/></svg> Natural wines by the glass <svg viewBox="0 0 24 24"><path d="M12 2c1 3.8 5 5.6 5 10.4a5 5 0 11-10 0c0-2.5 1.2-4 2.6-5.3.2 1.8.8 2.9 1.9 3.4C11 7.8 10.8 4.8 12 2z" fill="currentColor"/></svg> Sourdough baked in the embers <svg viewBox="0 0 24 24"><path d="M12 2c1 3.8 5 5.6 5 10.4a5 5 0 11-10 0c0-2.5 1.2-4 2.6-5.3.2 1.8.8 2.9 1.9 3.4C11 7.8 10.8 4.8 12 2z" fill="currentColor"/></svg></div>
+  </div>
+</div></div>
+
+<section id="story">
+  <div class="wrap story-grid">
+    <div class="stack">
+      <figure class="a reveal-img"><img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=1200&q=80" alt="Chef working over a flaming pan in the kitchen"></figure>
+      <figure class="b reveal-img"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" alt="Loaves of dark sourdough bread"></figure>
+      <svg class="stamp" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="circ" d="M66 66m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><text><textPath href="#circ">LIT AT 7AM EVERY DAY · OAK · CHERRY · APPLE ·</textPath></text></svg>
+      <span class="stamp-core" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c1 3.8 5 5.6 5 10.4a5 5 0 11-10 0c0-2.5 1.2-4 2.6-5.3.2 1.8.8 2.9 1.9 3.4C11 7.8 10.8 4.8 12 2z" fill="#1B1108"/></svg></span>
+    </div>
+    <div class="story-copy reveal">
+      <p class="kicker">Our story</p>
+      <h2>One fire, lit at seven every morning.</h2>
+      <p class="body">Chef Ruth Okafor spent a decade cooking over gas before a summer at a Basque asador changed her mind. Ember &amp; Oak opened in 2019 with a single custom hearth and no burners at all.</p>
+      <p class="body">The fire starts at dawn for the bread, settles into embers for the vegetables, and roars back to life at five for the meat. We split oak, cherry and apple on site, and buy whole animals from three farms within ninety miles.</p>
+      <div class="facts">
+        <div><b>14h</b><span>the hearth burns each day</span></div>
+        <div><b>45</b><span>days of dry-ageing for our beef</span></div>
+        <div><b>0</b><span>gas burners in the kitchen</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="menu-head reveal">
+      <div><p class="kicker">The menu</p><h2>From the hearth</h2></div>
+      <p class="body">The menu changes with the farms and the season. These are the dishes regulars would riot over if we ever took them off.</p>
+    </div>
+    <div class="dishes">
+      <a href="#reserve" class="dish reveal">
+        <div class="ph"><span class="tag">For two</span><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80" alt="Glazed pork ribs on a wooden board with tomatoes"></div>
+        <div class="info"><div><h3>Cherrywood ribs</h3><p>Twelve hours low in the smoke box, sorghum glaze, pickled chilli.</p></div><span class="price">$38</span></div>
+      </a>
+      <a href="#reserve" class="dish reveal d1">
+        <div class="ph"><span class="tag">Chef's pick</span><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1000&q=80" alt="Sliced steak with fries and herbs"></div>
+        <div class="info"><div><h3>Hanger &amp; dripping fries</h3><p>Grass-fed hanger, chimichurri, fries cooked in beef fat.</p></div><span class="price">$34</span></div>
+      </a>
+      <a href="#reserve" class="dish reveal d2">
+        <div class="ph"><span class="tag">Sharing</span><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80" alt="Mixed grilled skewers with potatoes and dips"></div>
+        <div class="info"><div><h3>The fire board</h3><p>Lamb, chicken thigh and chorizo skewers, ember potatoes, toum.</p></div><span class="price">$56</span></div>
+      </a>
+    </div>
+
+    <div class="board">
+      <div class="reveal">
+        <h4>Small plates <small>to start</small></h4>
+        <div class="item"><div class="l"><b>Ember sourdough</b><i></i><em>9</em></div><p>Cultured butter, smoked salt</p></div>
+        <div class="item"><div class="l"><b>Charred leeks</b><i></i><em>14</em></div><p>Hazelnut romesco, aged sheep's cheese</p></div>
+        <div class="item"><div class="l"><b>Beef tartare</b><i></i><em>19</em></div><p>Smoked egg yolk, rye crisps</p></div>
+        <div class="item"><div class="l"><b>Grilled oysters</b><i></i><em>21</em></div><p>Six, with burnt-lemon butter</p></div>
+      </div>
+      <div class="reveal d1">
+        <h4>Large plates <small>from the fire</small></h4>
+        <div class="item"><div class="l"><b>Dry-aged tomahawk</b><i></i><em>118</em></div><p>1.2 kg, for two or three, bone marrow butter</p></div>
+        <div class="item"><div class="l"><b>Whole sea bream</b><i></i><em>42</em></div><p>Salsa verde, blistered tomatoes</p></div>
+        <div class="item"><div class="l"><b>Half chicken</b><i></i><em>32</em></div><p>Brined 24 hours, piri piri, charred lemon</p></div>
+        <div class="item"><div class="l"><b>Ember squash</b><i></i><em>26</em></div><p>Buried in the coals, brown butter, sage</p></div>
+      </div>
+      <div class="reveal d2">
+        <h4>To finish <small>sweet</small></h4>
+        <div class="item"><div class="l"><b>Burnt honey tart</b><i></i><em>13</em></div><p>Crème fraîche, bee pollen</p></div>
+        <div class="item"><div class="l"><b>Hearth s'mores</b><i></i><em>12</em></div><p>Toast them yourself at the table</p></div>
+        <div class="item"><div class="l"><b>Smoked chocolate pot</b><i></i><em>12</em></div><p>Sea salt, olive oil</p></div>
+        <div class="item"><div class="l"><b>Cheese from the cave</b><i></i><em>18</em></div><p>Three cheeses, ember-roasted grapes</p></div>
+      </div>
+    </div>
+    <div class="menu-cta reveal">
+      <a href="#" class="btn btn-ghost">Download full menu (PDF)</a>
+      <a href="#reserve" class="btn btn-ember">Book a table</a>
+    </div>
+  </div>
+</section>
+
+<section id="bar">
+  <div class="wrap bar-grid">
+    <div class="reveal">
+      <p class="kicker">The bar</p>
+      <h2>Smoke in the glass, too.</h2>
+      <p class="body" style="margin-top:24px">Twelve seats at a zinc counter facing the hearth. Our bar team smokes its own syrups over the embers and keeps a short list of natural wines from small growers. No booking needed, just pull up a stool.</p>
+      <div class="drinks">
+        <div class="drink"><span class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="#F59A4A" stroke-width="1.6"><path d="M6 4h12l-1.5 15a2 2 0 01-2 2h-5a2 2 0 01-2-2z"/><path d="M7 9h10"/></svg></span><div><b>Hearth Old Fashioned</b><span>Rye, cherrywood-smoked demerara, orange oil</span></div><em>$16</em></div>
+        <div class="drink"><span class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="#F59A4A" stroke-width="1.6"><path d="M5 4h14l-7 8z"/><path d="M12 12v8M8 20h8"/></svg></span><div><b>Ash &amp; Ember</b><span>Mezcal, charred pineapple, lime, chilli salt</span></div><em>$15</em></div>
+        <div class="drink"><span class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="#F59A4A" stroke-width="1.6"><path d="M8 3h8v5a4 4 0 01-8 0z"/><path d="M12 12v8M9 20h6"/></svg></span><div><b>Orchard Spritz</b><span>Apple brandy, bitter aperitivo, cider</span></div><em>$14</em></div>
+      </div>
+    </div>
+    <div class="bar-photos">
+      <figure class="reveal-img"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=1000&q=80" alt="Whiskey cocktail being strained over a large ice cube"></figure>
+      <figure class="reveal-img"><img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=800&q=80" alt="Berry cocktail with dried citrus garnish"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="wrap">
+    <div class="g-grid">
+      <figure class="g1 reveal"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=80" alt="Guests dining by candlelight"><figcaption>Friday, 9pm</figcaption></figure>
+      <figure class="g2 reveal d1"><img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1000&q=80" alt="Raw cuts of meat on a wooden board before cooking"><figcaption>From our three farms</figcaption></figure>
+      <figure class="g3 reveal d2"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80" alt="Friends toasting with red wine"><figcaption>Natural wines</figcaption></figure>
+      <figure class="g4 reveal d1"><img src="https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?auto=format&fit=crop&w=800&q=80" alt="Tomahawk steak in a cast-iron pan with fries"><figcaption>The tomahawk</figcaption></figure>
+      <figure class="g5 reveal d2"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80" alt="Warmly lit bar with stools and shelves of bottles"><figcaption>The bar</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="press">
+  <div class="wrap">
+    <div class="quotes">
+      <div class="quote reveal">
+        <div class="stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></div>
+        <blockquote>The best seat in town is at the counter, close enough to feel the heat on your face.</blockquote>
+        <cite><b>The Riverside Table</b>Restaurant of the Year, 2025</cite>
+      </div>
+      <div class="quote reveal d1">
+        <div class="stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></div>
+        <blockquote>That ember-roasted squash converted a table of committed carnivores.</blockquote>
+        <cite><b>Northwest Plate</b>Critic's review</cite>
+      </div>
+      <div class="quote reveal d2">
+        <div class="stars"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg></div>
+        <blockquote>We came for one anniversary dinner and now we come every month. The staff remember our order.</blockquote>
+        <cite><b>Dana &amp; Marcus</b>Regulars since 2020</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reserve" id="reserve">
+  <div class="wrap">
+    <div class="res-card reveal">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=80" alt="">
+      <div>
+        <p class="kicker">Reservations</p>
+        <h2>Pull up a chair by the fire.</h2>
+        <p class="body">We hold half the room for walk-ins every night. For groups of nine or more, the private Cellar Room seats up to twenty-two.</p>
+        <div class="res-note">
+          <div><b>Call us</b><a href="tel:+15552847710">+1 (555) 284-7710</a></div>
+          <div><b>Private dining</b><a href="mailto:events@emberandoak.co">events@emberandoak.co</a></div>
+        </div>
+      </div>
+      <form class="booker" onsubmit="event.preventDefault();this.querySelector('.btn').firstChild.textContent='Table held for 10 minutes ';">
+        <h3>Find a table</h3>
+        <div class="fields">
+          <div class="field"><label for="date">Date</label><select id="date"><option>Fri, 11 Dec</option><option>Sat, 12 Dec</option><option>Sun, 13 Dec</option></select></div>
+          <div class="field"><label for="guests">Guests</label><select id="guests"><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option></select></div>
+        </div>
+        <div class="slots" role="group" aria-label="Available times">
+          <button type="button" disabled>5:30</button><button type="button">6:00</button><button type="button" class="on">7:15</button><button type="button">7:45</button><button type="button" disabled>8:30</button><button type="button">9:15</button>
+        </div>
+        <button class="btn btn-ember" type="submit">Reserve 7:15 pm <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <small>Free cancellation up to 24 hours before</small>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="visit">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h5>Find us</h5>
+        <p>418 Foundry Lane<br>Portland, OR 97209<br>Inside the old Weller ironworks, entrance on Hearth Alley.</p>
+      </div>
+      <div class="hours">
+        <h5>Hours</h5>
+        <ul>
+          <li><span>Mon</span><span>Closed</span></li>
+          <li><span>Tue to Thu</span><span>5pm to 11pm</span></li>
+          <li><span>Fri to Sat</span><span>5pm to 1am</span></li>
+          <li><span>Sun</span><span>12pm to 9pm</span></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:+15552847710">+1 (555) 284-7710</a></li>
+          <li><a href="mailto:table@emberandoak.co">table@emberandoak.co</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Gift cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>The Ember letter</h5>
+        <p>New dishes, winemaker dinners and the odd whole-hog night. Once a month.</p>
+        <form class="news" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed';">
+          <input type="email" placeholder="Your email" aria-label="Email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="f-big" aria-hidden="true">Ember &amp; Oak</div>
+    <div class="f-bottom">
+      <span>© 2026 Ember &amp; Oak Hospitality</span>
+      <nav><a href="#">Careers</a><a href="#">Accessibility</a><a href="#">Allergens</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  document.querySelectorAll('#drawer a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+
+  // time slot picker
+  const slots = document.querySelectorAll('.slots button:not([disabled])');
+  const submit = document.querySelector('.booker .btn');
+  slots.forEach(b => b.addEventListener('click', () => {
+    slots.forEach(x => x.classList.remove('on')); b.classList.add('on');
+    const [h, m] = b.textContent.split(':');
+    submit.firstChild.textContent = `Reserve ${h}:${m} pm `;
+  }));
+
+  // scroll reveal with a safety net so nothing stays hidden
+  const els = [...document.querySelectorAll('.reveal, .reveal-img')];
+  const show = el => el.classList.add('in');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => io.observe(el));
+  } else els.forEach(show);
+  setTimeout(() => els.forEach(show), 1500);
+
+  // gentle parallax on the hero photo
+  const bg = document.querySelector('[data-parallax]');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    addEventListener('scroll', () => requestAnimationFrame(() => {
+      const y = Math.min(scrollY, innerHeight);
+      bg.style.transform = `translateY(${y * 0.25}px)`;
+    }), { passive: true });
+  }
+</script>
+</body>
+</html>
