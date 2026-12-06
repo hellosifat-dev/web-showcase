@@ -1,0 +1,18 @@
+{
+  "name": "web-showcase",
+  "version": "1.0.0",
+  "description": "Demo websites + Instagram carousel generator",
+  "scripts": {
+    "shoot": "node tools/shoot.mjs",
+    "render": "node tools/render.mjs",
+    "gallery": "node tools/build-gallery.mjs",
+    "build": "node tools/shoot.mjs && node tools/build-gallery.mjs && node tools/render.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}
