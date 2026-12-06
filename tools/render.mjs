@@ -152,8 +152,9 @@ for (const post of cfg.posts) {
     await page.screenshot({ path: resolve(out, `slide-${String(i + 1).padStart(2, '0')}.png`) });
   }
   const fill = s => s.replaceAll('{handle}', cfg.handle).replaceAll('{cta}', cfg.ctaKeyword);
-  const list = post.sites.map((s, i) => `${i + 1}. ${s.name} | ${s.label}\n🔗 ${cfg.liveBase}${s.slug}/`).join('\n');
-  const caption = `${fill(post.captionIntro)}\n\n${list}\n\nAll demos: ${cfg.liveBase}\n\n${fill(post.captionOutro)}\n\n${post.hashtags}\n`;
+  const siteUrl = slug => cfg.siteUrl.replaceAll('{slug}', slug);
+  const list = post.sites.map((s, i) => `${i + 1}. ${s.name} | ${s.label}\n🔗 ${siteUrl(s.slug)}`).join('\n');
+  const caption = `${fill(post.captionIntro)}\n\n${list}\n\nAll demos: ${cfg.galleryUrl}\n\n${fill(post.captionOutro)}\n\n${post.hashtags}\n`;
   writeFileSync(resolve(out, 'caption.txt'), caption);
   console.log(`${post.id}: ${slides.length} slides -> posts/${post.id}/`);
 }

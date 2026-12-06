@@ -2,17 +2,17 @@ Still sending clients a PDF portfolio? 👀
 I designed and built these 5 portfolio websites. Which one is your favourite? Comment 1–5 👇
 
 1. Mira Sol | UI/UX Designer
-🔗 https://hellosifat-dev.github.io/web-showcase/mira-sol/
+🔗 https://mira-sol.sifat.codes/
 2. Arif.dev | Full-Stack Developer
-🔗 https://hellosifat-dev.github.io/web-showcase/arif-dev/
+🔗 https://arif-dev.sifat.codes/
 3. Lumen Frames | Photographer
-🔗 https://hellosifat-dev.github.io/web-showcase/lumen-frames/
+🔗 https://lumen-frames.sifat.codes/
 4. Studio Ostra | Architecture Studio
-🔗 https://hellosifat-dev.github.io/web-showcase/studio-ostra/
+🔗 https://studio-ostra.sifat.codes/
 5. Kai Motion | 3D & Motion Designer
-🔗 https://hellosifat-dev.github.io/web-showcase/kai-motion/
+🔗 https://kai-motion.sifat.codes/
 
-All demos: https://hellosifat-dev.github.io/web-showcase/
+All demos: https://demos.sifat.codes/
 
 Want one like this for yourself? DM me "WEBSITE" 📩
 Save this for inspiration and follow @sifat.ahmed_ for more ✨

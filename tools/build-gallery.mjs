@@ -1,4 +1,4 @@
-// Builds sites/index.html: the "All demos" gallery page that GitHub Pages serves at the site root.
+// Builds the "All demos" gallery page (cfg.galleryDir/index.html), served at cfg.galleryUrl.
 // Usage: node tools/build-gallery.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -8,6 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cfg = JSON.parse(readFileSync(resolve(root, 'posts.config.json'), 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const igUser = cfg.handle.replace(/^@/, '');
+const siteUrl = slug => cfg.siteUrl.replaceAll('{slug}', slug);
 const total = cfg.posts.reduce((n, p) => n + p.sites.length, 0);
 
 let delay = 0;
@@ -20,7 +21,7 @@ const sections = cfg.posts.map((post, pi) => `
     </div>
     <div class="grid">
       ${post.sites.map(s => `
-      <a class="card" href="./${s.slug}/" style="animation-delay:${(delay++ * 0.06).toFixed(2)}s">
+      <a class="card" href="${siteUrl(s.slug)}" style="animation-delay:${(delay++ * 0.06).toFixed(2)}s">
         <div class="thumb"><img src="./_thumbs/${s.slug}.jpg" alt="${esc(s.name)} website preview"></div>
         <div class="meta">
           <div><span class="label">${esc(s.label)}</span><h3>${esc(s.name)}</h3><p>${esc(s.tagline)}</p></div>
@@ -35,7 +36,7 @@ const html = `<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sifat Ahmed · Full-Stack Developer · Website Demos</title>
 <meta name="description" content="${total} live website demos (portfolio and business sites) designed and built by Sifat Ahmed.">
-<meta property="og:title" content="Web Design Showcase · Sifat Ahmed"><meta property="og:image" content="./_thumbs/${cfg.posts[0].sites[0].slug}.jpg">
+<meta property="og:title" content="Web Design Showcase · Sifat Ahmed"><meta property="og:image" content="${cfg.galleryUrl}_thumbs/${cfg.posts[0].sites[0].slug}.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -108,5 +109,5 @@ footer .cta{justify-content:center}
 </div></footer>
 </body></html>`;
 
-writeFileSync(resolve(root, 'sites', 'index.html'), html);
-console.log(`sites/index.html written (${total} demos)`);
+writeFileSync(resolve(root, cfg.galleryDir, 'index.html'), html);
+console.log(`${cfg.galleryDir}/index.html written (${total} demos)`);
