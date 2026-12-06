@@ -33,6 +33,7 @@ const sections = cfg.posts.map((post, pi) => `
 
 const html = `<!doctype html>
 <html lang="en"><head>
+<link rel="canonical" href="${cfg.galleryUrl}">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sifat Ahmed · Full-Stack Developer · Website Demos</title>
 <meta name="description" content="${total} live website demos (portfolio and business sites) designed and built by Sifat Ahmed.">
