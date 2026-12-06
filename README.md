@@ -14,8 +14,6 @@ Each demo site has its own repository and is hosted on its own subdomain:
 | [Studio Ostra](https://studio-ostra.sifat.codes/) · [repo](https://github.com/hellosifat-dev/studio-ostra-site): architecture studio | [Pulse Fitness](https://pulse-fitness.sifat.codes/) · [repo](https://github.com/hellosifat-dev/pulse-fitness-site): gym |
 | [Kai Motion](https://kai-motion.sifat.codes/) · [repo](https://github.com/hellosifat-dev/kai-motion-site): 3D & motion designer | [Flowly](https://flowly.sifat.codes/) · [repo](https://github.com/hellosifat-dev/flowly-site): SaaS product |
 
-Every repo is also published on GitHub Pages as a free mirror, at `https://hellosifat-dev.github.io/<slug>-site/`. Each page's canonical URL points to its `sifat.codes` address, so search engines treat that one as the main copy.
-
 All brands are fictional. Photos are from [Unsplash](https://unsplash.com/license).
 
 ## Layout
