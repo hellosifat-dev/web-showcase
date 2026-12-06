@@ -1,7 +1,11 @@
 {
   "handle": "@sifat.ahmed_",
   "ctaKeyword": "WEBSITE",
-  "liveBase": "https://hellosifat-dev.github.io/web-showcase/",
+  "sitesDir": "../web-demos",
+  "galleryDir": "../web-demos/demos",
+  "siteUrl": "https://{slug}.sifat.codes/",
+  "galleryUrl": "https://demos.sifat.codes/",
+  "siteRepo": "https://github.com/hellosifat-dev/{slug}-site",
   "posts": [
     {
       "id": "01-portfolio-websites",
@@ -10,14 +14,47 @@
       "coverImage": "1574359587026-daf1bfd26baa",
       "coverPos": "30% 20%",
       "coverKicker": "Free live demos",
-      "coverTitle": ["Portfolio", "Websites"],
+      "coverTitle": [
+        "Portfolio",
+        "Websites"
+      ],
       "coverSub": "5 designs that get you hired",
       "sites": [
-        { "slug": "mira-sol",     "name": "Mira Sol",     "url": "mirasol.design",  "label": "UI/UX Designer",        "tagline": "Editorial, calm, and confident" },
-        { "slug": "arif-dev",     "name": "Arif.dev",     "url": "arif.dev",        "label": "Full-Stack Developer",  "tagline": "Code-first, crafted portfolio" },
-        { "slug": "lumen-frames", "name": "Lumen Frames", "url": "lumenframes.co",  "label": "Photographer",          "tagline": "Cinematic, let the photos speak" },
-        { "slug": "studio-ostra", "name": "Studio Ostra", "url": "studio-ostra.com","label": "Architecture Studio",   "tagline": "Swiss grid, quiet luxury" },
-        { "slug": "kai-motion",   "name": "Kai Motion",   "url": "kaimotion.xyz",   "label": "3D & Motion Designer",  "tagline": "Bold, playful, unforgettable" }
+        {
+          "slug": "mira-sol",
+          "name": "Mira Sol",
+          "url": "mirasol.design",
+          "label": "UI/UX Designer",
+          "tagline": "Editorial, calm, and confident"
+        },
+        {
+          "slug": "arif-dev",
+          "name": "Arif.dev",
+          "url": "arif.dev",
+          "label": "Full-Stack Developer",
+          "tagline": "Code-first, crafted portfolio"
+        },
+        {
+          "slug": "lumen-frames",
+          "name": "Lumen Frames",
+          "url": "lumenframes.co",
+          "label": "Photographer",
+          "tagline": "Cinematic, let the photos speak"
+        },
+        {
+          "slug": "studio-ostra",
+          "name": "Studio Ostra",
+          "url": "studio-ostra.com",
+          "label": "Architecture Studio",
+          "tagline": "Swiss grid, quiet luxury"
+        },
+        {
+          "slug": "kai-motion",
+          "name": "Kai Motion",
+          "url": "kaimotion.xyz",
+          "label": "3D & Motion Designer",
+          "tagline": "Bold, playful, unforgettable"
+        }
       ],
       "captionIntro": "Still sending clients a PDF portfolio? 👀\nI designed and built these 5 portfolio websites. Which one is your favourite? Comment 1–5 👇",
       "captionOutro": "Want one like this for yourself? DM me \"{cta}\" 📩\nSave this for inspiration and follow {handle} for more ✨",
@@ -28,16 +65,50 @@
       "theme": "violet",
       "series": "PART 02",
       "coverImage": "1601887389937-0b02c26b602c",
-      "coverPos": "40% 30%", "coverBright": 1.15,
+      "coverPos": "40% 30%",
+      "coverBright": 1.15,
       "coverKicker": "Free live demos",
-      "coverTitle": ["Business", "Websites"],
+      "coverTitle": [
+        "Business",
+        "Websites"
+      ],
       "coverSub": "5 designs that bring in customers",
       "sites": [
-        { "slug": "ember-oak",     "name": "Ember & Oak",   "url": "emberandoak.com",    "label": "Restaurant & Bar",   "tagline": "Moody, warm, book-a-table ready" },
-        { "slug": "brightsmile",   "name": "BrightSmile",   "url": "brightsmile.dental", "label": "Dental Clinic",      "tagline": "Bright, friendly, built on trust" },
-        { "slug": "haven-estates", "name": "Haven Estates", "url": "havenestates.com",   "label": "Real Estate",        "tagline": "Luxury listings, front and center" },
-        { "slug": "pulse-fitness", "name": "Pulse Fitness", "url": "pulsefit.club",      "label": "Gym & Training",     "tagline": "High energy, sign-ups on tap" },
-        { "slug": "flowly",        "name": "Flowly",        "url": "flowly.app",         "label": "SaaS Product",       "tagline": "Clean SaaS landing that sells" }
+        {
+          "slug": "ember-oak",
+          "name": "Ember & Oak",
+          "url": "emberandoak.com",
+          "label": "Restaurant & Bar",
+          "tagline": "Moody, warm, book-a-table ready"
+        },
+        {
+          "slug": "brightsmile",
+          "name": "BrightSmile",
+          "url": "brightsmile.dental",
+          "label": "Dental Clinic",
+          "tagline": "Bright, friendly, built on trust"
+        },
+        {
+          "slug": "haven-estates",
+          "name": "Haven Estates",
+          "url": "havenestates.com",
+          "label": "Real Estate",
+          "tagline": "Luxury listings, front and center"
+        },
+        {
+          "slug": "pulse-fitness",
+          "name": "Pulse Fitness",
+          "url": "pulsefit.club",
+          "label": "Gym & Training",
+          "tagline": "High energy, sign-ups on tap"
+        },
+        {
+          "slug": "flowly",
+          "name": "Flowly",
+          "url": "flowly.app",
+          "label": "SaaS Product",
+          "tagline": "Clean SaaS landing that sells"
+        }
       ],
       "captionIntro": "Your business deserves more than a Facebook page 🚀\nI designed and built these 5 business websites. Which industry should I do next? 👇",
       "captionOutro": "Need a website for your business? DM me \"{cta}\" 📩\nSave this and follow {handle} for more ✨",

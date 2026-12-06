@@ -31,7 +31,7 @@
 3. **Professional account:** Settings → Account type and tools → Switch to professional → **Creator** → category **Web Designer** (Instagram-এ "Developer" category নেই; "Show category on profile" বন্ধ রাখুন, যাতে আপনার name-এর "Full-Stack Developer"-টাই দেখা যায়)। ⚠️ এতে account **public** হয়ে যাবে, তাই আগে ধাপ ১ শেষ করুন।
 4. **Links** (শুধু app থেকে যোগ করা যায়): Edit profile → Links →
    - `https://sifat.email` (Portfolio)
-   - `https://hellosifat-dev.github.io/web-showcase/` (Website demos)
+   - `https://demos.sifat.codes/` (Website demos)
    - `https://github.com/hellosifat-dev` (GitHub)
 5. **Contact button:** Edit profile → Contact options → Email `hello@sifat.email`।
 6. **নতুন post:** `posts/01-portfolio-websites/` আর `posts/02-business-websites/`-এর slide-01…07 ক্রমানুসারে carousel হিসেবে post করুন, caption দিন `caption.txt` থেকে। দুইটাই pin করুন।
@@ -69,4 +69,4 @@
 - Insights-এ দেখুন কোন পোস্টে **saves** আর **shares** বেশি, সেই niche বেশি বানান।
 
 ---
-নতুন post বানাতে: `posts.config.json`-এ নতুন একটা post যোগ করুন (sites + coverImage), নতুন site `sites/<slug>/`-এ রাখুন, তারপর `npm run build`।
+নতুন post বানাতে: নতুন site আলাদা repo-তে (`<slug>-site`) বানিয়ে `<slug>.sifat.codes`-এ host করুন, `posts.config.json`-এ post যোগ করুন, তারপর `npm run build`।
