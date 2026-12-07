@@ -2,3 +2,9 @@ node_modules/
 posts/_build/
 shots/*-full.png
 freelance/
+
+# reel renders
+reel/*.mp4
+reel/*.png
+reel/frames*/
+*.mp4
