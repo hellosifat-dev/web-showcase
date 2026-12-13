@@ -8,3 +8,5 @@ reel/*.mp4
 reel/*.png
 reel/frames*/
 *.mp4
+
+reel/out/
