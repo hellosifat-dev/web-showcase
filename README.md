@@ -1,46 +1,51 @@
 # Web Showcase
 
-Instagram carousel generator for [@sifat.ahmed_](https://www.instagram.com/sifat.ahmed_/), plus the gallery builder for my website demos.
+Instagram carousel and reel tools for [@sifat.ahmed_](https://www.instagram.com/sifat.ahmed_/), used to show my website demos.
 
-**All demos:** https://demos.sifat.codes/
+**All websites and source code:** https://sifat.codes/#websites
 
-Each demo site has its own repository and is hosted on its own subdomain:
+The sites live in one repository per category, and each one is hosted at `https://<slug>.sifat.codes/`:
 
-| Portfolio websites | Business websites |
-|---|---|
-| [Mira Sol](https://mira-sol.sifat.codes/) · [repo](https://github.com/hellosifat-dev/mira-sol-site): UI/UX designer | [Ember & Oak](https://ember-oak.sifat.codes/) · [repo](https://github.com/hellosifat-dev/ember-oak-site): restaurant & bar |
-| [Arif.dev](https://arif-dev.sifat.codes/) · [repo](https://github.com/hellosifat-dev/arif-dev-site): full-stack developer | [BrightSmile](https://brightsmile.sifat.codes/) · [repo](https://github.com/hellosifat-dev/brightsmile-site): dental clinic |
-| [Lumen Frames](https://lumen-frames.sifat.codes/) · [repo](https://github.com/hellosifat-dev/lumen-frames-site): photographer | [Haven Estates](https://haven-estates.sifat.codes/) · [repo](https://github.com/hellosifat-dev/haven-estates-site): real estate |
-| [Studio Ostra](https://studio-ostra.sifat.codes/) · [repo](https://github.com/hellosifat-dev/studio-ostra-site): architecture studio | [Pulse Fitness](https://pulse-fitness.sifat.codes/) · [repo](https://github.com/hellosifat-dev/pulse-fitness-site): gym |
-| [Kai Motion](https://kai-motion.sifat.codes/) · [repo](https://github.com/hellosifat-dev/kai-motion-site): 3D & motion designer | [Flowly](https://flowly.sifat.codes/) · [repo](https://github.com/hellosifat-dev/flowly-site): SaaS product |
+- [portfolio-websites](https://github.com/hellosifat-dev/portfolio-websites)
+- [business-websites](https://github.com/hellosifat-dev/business-websites)
+- [product-websites](https://github.com/hellosifat-dev/product-websites)
+- [saas-websites](https://github.com/hellosifat-dev/saas-websites)
 
 All brands are fictional. Photos are from [Unsplash](https://unsplash.com/license).
 
+## Posts
+
+| Folder | Sites |
+|---|---|
+| `posts/01-portfolio-websites` | Mira Sol, Arif.dev, Lumen Frames, Studio Ostra, Kai Motion |
+| `posts/02-business-websites` | Ember & Oak, BrightSmile, Haven Estates, Pulse Fitness, Flowly |
+| `posts/03-product-websites` | Shonali Cha, Rasa Press, Maison Noor, Sonora One |
+| `posts/04-3d-websites` | Nova Hale, Kenzo Arai, Iris Vale, Meridian, Terra Habitat |
+
 ## Layout
 
-The site repos are cloned next to this one, in `../web-demos/<slug>/` (the gallery in `../web-demos/demos/`).
-
 ```
-posts.config.json         posts, themes, cover photos, sites, captions, site/gallery URLs
+posts.config.json         posts, themes, cover photos, sites, captions, URLs
 posts/<post-id>/          ready-to-post slides (1080x1350) + caption.txt
 shots/                    site screenshots used on the slides
-tools/shoot.mjs           screenshots every site (desktop, mobile, gallery thumbnails)
-tools/build-gallery.mjs   builds ../web-demos/demos/index.html
+tools/shoot.mjs           screenshots the live sites (desktop, mobile)
 tools/render.mjs          renders the carousel slides + captions
+tools/build-gallery.mjs   builds the older demos.sifat.codes gallery page
+reel/                     screen recording, reel composer and music generator
 INSTAGRAM-PLAN.md         profile and content plan
 ```
 
 ## Make a new post
 
-1. Create the site in its own repo `<slug>-site`, cloned to `../web-demos/<slug>/`, and host it at `https://<slug>.sifat.codes/`.
-2. Add a post to `posts.config.json` (pick a `coverImage` id from an Unsplash photo URL and a `theme`: amber, violet, mint, rose).
-3. Run:
+1. Add a post to `posts.config.json` (pick a `coverImage` id from an Unsplash photo URL and a `theme`: amber, violet, mint, rose).
+2. Run:
 
 ```sh
 npm install
-npm run build        # screenshots -> gallery -> slides
+node tools/shoot.mjs <slug> [slug...]
+node tools/render.mjs <post-id>
 ```
 
-4. Commit and push the gallery repo (`../web-demos/demos`); the slides are in `posts/<post-id>/`.
+`npm run build` does both steps for every post. The slides are in `posts/<post-id>/`.
 
 Uses `playwright-core` with the installed Microsoft Edge, so there's no browser download.
