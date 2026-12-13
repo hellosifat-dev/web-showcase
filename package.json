@@ -6,7 +6,7 @@
     "shoot": "node tools/shoot.mjs",
     "render": "node tools/render.mjs",
     "gallery": "node tools/build-gallery.mjs",
-    "build": "node tools/shoot.mjs && node tools/build-gallery.mjs && node tools/render.mjs"
+    "build": "node tools/shoot.mjs && node tools/render.mjs"
   },
   "keywords": [],
   "author": "",

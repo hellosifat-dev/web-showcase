@@ -21,6 +21,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const shotsDir = process.env.SHOTS_DIR ? resolve(process.env.SHOTS_DIR) : resolve(root, 'shots');
 const shot = (slug, kind) => pathToFileURL(resolve(shotsDir, `${slug}-${kind}.png`)).href;
 
+const host = slug => cfg.siteUrl.replaceAll('{slug}', slug).replace(/^https?:\/\/|\/$/g, '');
+
 const head = t => `<!doctype html><html><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
@@ -48,7 +50,7 @@ const sparkSvg = c => `<svg class="spark" viewBox="0 0 24 24" fill="${c}"><path 
 function browser(site, width) {
   return `<div class="browser" style="width:${width}px">
     <div class="bar"><span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span>
-    <span class="url"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>${esc(site.url)}</span></div>
+    <span class="url"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>${esc(host(site.slug))}</span></div>
     <img class="screen" src="${shot(site.slug, 'desktop')}">
   </div>`;
 }
@@ -95,7 +97,7 @@ function siteSlide(post, t, site, i) {
   <div class="phone" style="right:44px;top:720px;width:236px;height:500px"><img src="${shot(site.slug, 'mobile')}"></div>
   <div style="position:absolute;left:72px;top:1086px;display:inline-flex;align-items:center;gap:12px;padding:14px 24px;border-radius:18px;background:${t.pill};color:${t.pillInk};font-weight:700;font-size:26px">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg>
-    Live demo · link in caption</div>
+    ${esc(host(site.slug))}</div>
   <div style="position:absolute;left:72px;right:72px;bottom:64px;display:flex;justify-content:space-between;align-items:center">
     <div style="font-weight:700;font-size:30px">${i + 1} / ${n}</div>
     <div class="handle">${esc(cfg.handle)} ${sparkSvg(t.ink)}</div>
@@ -154,7 +156,7 @@ for (const post of cfg.posts) {
   const fill = s => s.replaceAll('{handle}', cfg.handle).replaceAll('{cta}', cfg.ctaKeyword);
   const siteUrl = slug => cfg.siteUrl.replaceAll('{slug}', slug);
   const list = post.sites.map((s, i) => `${i + 1}. ${s.name} | ${s.label}\n🔗 ${siteUrl(s.slug)}`).join('\n');
-  const caption = `${fill(post.captionIntro)}\n\n${list}\n\nAll demos: ${cfg.galleryUrl}\n\n${fill(post.captionOutro)}\n\n${post.hashtags}\n`;
+  const caption = `${fill(post.captionIntro)}\n\n${list}\n\nAll websites and free source code: ${cfg.allSitesUrl}\n\n${fill(post.captionOutro)}\n\n${post.hashtags}\n`;
   writeFileSync(resolve(out, 'caption.txt'), caption);
   console.log(`${post.id}: ${slides.length} slides -> posts/${post.id}/`);
 }
