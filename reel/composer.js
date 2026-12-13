@@ -7,7 +7,7 @@ const W = 1080, H = 1920;
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000);
 scene.fog = new THREE.Fog(0x000000, 60, 140);
@@ -45,9 +45,9 @@ pad.position.set(0, 0.0, 6.3); laptop.add(pad);
 const lid = new THREE.Group(); lid.position.set(0, 0, -10.8); laptop.add(lid);
 const lidShell = new THREE.Mesh(new RoundedBoxGeometry(32, 21.2, 0.55, 5, 0.27), alu); lidShell.position.set(0, 10.6, -0.28); lid.add(lidShell);
 const bezel = new THREE.Mesh(new THREE.PlaneGeometry(31.2, 20.4), black); bezel.position.set(0, 10.6, 0.005); lid.add(bezel);
-const screen = new THREE.Mesh(new THREE.PlaneGeometry(29.6, 18.5), new THREE.MeshBasicMaterial({ map: vtex, toneMapped: false })); screen.position.set(0, 10.95, 0.01); lid.add(screen);
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(29.6, 18.5), new THREE.MeshBasicMaterial({ map: vtex, toneMapped: false, fog: false })); screen.position.set(0, 10.95, 0.01); lid.add(screen);
 // glass reflection sheen
-const sheen = new THREE.Mesh(new THREE.PlaneGeometry(29.6, 18.5), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.035, blending: THREE.AdditiveBlending, depthWrite: false }));
+const sheen = new THREE.Mesh(new THREE.PlaneGeometry(29.6, 18.5), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.012, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
 sheen.position.set(0, 10.95, 0.02); lid.add(sheen);
 lid.rotation.x = -0.24; // opened a little past vertical
 laptop.rotation.y = +(q.get('yaw') || -0.30);
@@ -75,7 +75,7 @@ function sampleTint() {
 // post
 const comp = new EffectComposer(renderer);
 comp.addPass(new RenderPass(scene, camera));
-comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.32, 0.6, 0.82));
+comp.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.16, 0.6, 0.9));
 comp.addPass(new OutputPass());
 
 // camera move: low, in front, slightly to the side, slow push-in
@@ -98,6 +98,10 @@ window.__renderAt = (sec) => new Promise((res) => {
 });
 await new Promise((r) => video.addEventListener('canplaythrough', r, { once: true }));
 await document.fonts.ready;
+// shrink the hook until it only breaks where the <br> tags are, so it never runs into the screen
+{ const h = document.getElementById('hook'); const lines = h.querySelectorAll('br').length + 1; let px = 68;
+  await document.fonts.load('italic 900 68px Archivo'); h.style.fontSize = px + 'px';
+  while (px > 44 && h.scrollHeight > lines * px * 1.08 + 6) h.style.fontSize = --px + 'px'; }
 renderer.compile(scene, camera);
 dur = video.duration;
 document.getElementById('fade').style.transition = 'none';
