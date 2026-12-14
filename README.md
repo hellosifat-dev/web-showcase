@@ -2,6 +2,8 @@
 
 Instagram carousel and reel tools for [@sifat.ahmed_](https://www.instagram.com/sifat.ahmed_/), used to show my website demos.
 
+Created by [Sifat Ahmed (সিফাত আহমেদ)](https://sifat.email/), a full-stack software developer from Bangladesh.
+
 **All websites and source code:** https://sifat.codes/#websites
 
 The sites live in one repository per category, and each one is hosted at `https://<slug>.sifat.codes/`:
