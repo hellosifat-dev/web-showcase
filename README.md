@@ -15,6 +15,10 @@ The sites live in one repository per category, and each one is hosted at `https:
 
 All brands are fictional. Photos are from [Unsplash](https://unsplash.com/license).
 
+## Paak
+
+[32-second desktop reel, cover, captions, carousel and render source](reel2/posts/paak/) · [Live site](https://paak.sifat.codes/)
+
 ## Posts
 
 | Folder | Sites |

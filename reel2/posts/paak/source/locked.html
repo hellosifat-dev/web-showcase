@@ -1,0 +1,39 @@
+<!DOCTYPE html><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(/anton.ttf)}
+*{margin:0;box-sizing:border-box}
+body{background:#030304;overflow:hidden;width:1080px;height:1920px}
+#ui,canvas{position:absolute;inset:0}
+#ui:after{content:"";position:absolute;bottom:0;left:0;right:0;height:100%;background:radial-gradient(ellipse at 50% 46%,transparent 30%,#0002 67%,#0009),linear-gradient(transparent 66%,#0007 74%,#0002 90%)}
+#ui div{z-index:2}
+</style>
+<canvas id="gl"></canvas><div id="ui"></div>
+<script src="/art.js"></script><script src="/rewind.js"></script><script type="module">
+import * as THREE from './three.min.js'
+import {laptopFilm} from './laptop-kit.js'
+const image=document.createElement('canvas');image.width=1440;image.height=900
+const ctx=image.getContext('2d')
+const cfg={dur:32,body:'#47444a',open:104,fonts:['78px Anton'],
+css:`
+.cap{top:231px;color:#fff;font:78px/1.28 Anton,Arial;letter-spacing:-.65px;text-shadow:0 4px 0 #150915,0 5px 20px #0d0217;-webkit-text-stroke:7px #160b18;paint-order:stroke fill}
+.link{top:1435px;color:#fff;font:bold 49px Arial;letter-spacing:-1.2px;text-shadow:0 2px 12px #1a0c1b}
+.link b{background:#100911d9;border-radius:55px;padding:13px 36px 17px}
+`,
+words:[[-1,33,'I built a mixtape site<br>for &rsquo;90s kids'],[-1,33,'<b>paak.sifat.codes</b>','link']]}
+const film=await laptopFilm({THREE,meta:{w:1440,h:900,fps:30},tex:{image},canvas:document.querySelector('#gl'),ui:document.querySelector('#ui')},cfg)
+window.draw=async([t,pic,x,y,tap])=>{
+ const bitmap=await createImageBitmap(await (await fetch('data:image/jpeg;base64,'+pic)).blob())
+ ctx.drawImage(bitmap,0,0);bitmap.close()
+ ctx.save();ctx.translate(x,y)
+ const halo=ctx.createRadialGradient(0,0,0,0,0,110)
+ halo.addColorStop(0,'#34befbbb');halo.addColorStop(1,'#039bff00')
+ ctx.fillStyle=halo;ctx.fillRect(-110,-110,220,220)
+ if(tap>=0&&tap<.45){
+ ctx.beginPath();ctx.arc(0,0,16+tap*105,0,Math.PI*2);ctx.strokeStyle='rgba(0,147,255,'+(1-tap/.45)+')';ctx.lineWidth=6;ctx.stroke()
+ }
+ ctx.scale(1.34,1.34);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.lineJoin='round';ctx.fillStyle='#111'
+ const arrow=new Path2D('M0 0L10 37L17 25L31 21Z')
+ ctx.fill(arrow);ctx.stroke(arrow);ctx.restore()
+ film.render(t)
+}
+</script>
